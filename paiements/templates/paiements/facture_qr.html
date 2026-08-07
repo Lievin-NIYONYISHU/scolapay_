@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Facture QR - {{ facture.id }}</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #eef2f7; text-align: center; }
+        .box { background: white; padding: 30px; border-radius: 16px; display: inline-block; max-width: 580px; box-shadow: 0 12px 28px rgba(0,0,0,0.08); }
+        .invoice-string { font-family: monospace; word-break: break-all; margin-top: 18px; background: #f4f6fb; padding: 12px; border-radius: 8px; }
+        img { margin: 20px 0; max-width: 100%; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Facture Démo #{{ facture.id }}</h2>
+        <p><strong>Élève :</strong> {{ facture.etudiant.nom }}</p>
+        <p><strong>Montant :</strong> {{ facture.montant_sats }} sats</p>
+        <img src="data:image/png;base64,{{ qr_b64 }}" alt="QR Code facture" />
+        <div class="invoice-string">{{ facture.lightning_invoice }}</div>
+    </div>
+</body>
+</html>

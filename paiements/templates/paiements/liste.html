@@ -1,0 +1,59 @@
+x<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>ScolaPay - Accueil</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #f8f9fa; color: #333; }
+        .nav-bar { background: #343a40; padding: 12px; border-radius: 8px; margin-bottom: 30px; display: flex; gap: 15px; }
+        .nav-btn { color: white; text-decoration: none; padding: 8px 16px; border-radius: 4px; background: #495057; font-weight: 500; font-size: 14px; }
+        .nav-btn.active { background: #0d6efd; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #dee2e6; }
+        th { background-color: #e9ecef; }
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13px; font-weight: bold; color: white; }
+        .btn-create { background: #198754; }
+        .btn-demo { background: #0d6efd; }
+        .hero { margin-bottom: 25px; padding: 20px; background: white; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+        .hero h1 { margin: 0 0 8px; }
+        .hero p { margin: 0; color: #555; }
+    </style>
+</head>
+<body>
+
+    <!-- 📌 BARRE DE NAVIGATION -->
+    <div class="nav-bar">
+        <a href="{% url 'liste_etudiants' %}" class="nav-btn active">👥 Liste des Étudiants</a>
+        <a href="{% url 'tableau_de_bord_admin' %}" class="nav-btn">📊 Tableau de Bord Admin</a>
+        <a href="{% url 'demo_creer_facture' %}" class="nav-btn btn-demo">🧪 Démo facture QR</a>
+    </div>
+
+    <div class="hero">
+        <h1>Gestion des Élèves</h1>
+        <p>Choisissez un étudiant pour émettre une facture. Si Lightning n'est pas installé, vous pouvez tester la génération en mode démo.</p>
+    </div>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom de l'Étudiant</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for etudiant in etudiants %}
+            <tr>
+                <td>{{ etudiant.id }}</td>
+                <td><strong>{{ etudiant.nom }}</strong></td>
+                <td>
+                    <!-- 🔗 Lien pour créer une facture spécifique à cet étudiant -->
+                    <a href="{% url 'creer_facture' etudiant.id %}" class="btn btn-create">➕ Créer une facture</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>ScolaPay - Facture {{ facture.id }}</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #f8f9fa; text-align: center; }
+        .invoice-box { background: white; padding: 30px; border-radius: 12px; max-width: 650px; margin: 20px auto; box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+        .btn-nav { background: #6c757d; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; margin: 10px; display: inline-block; font-weight: 500; }
+        .invoice-string { background: #e9ecef; padding: 12px; border-radius: 8px; word-break: break-all; font-family: monospace; font-size: 13px; margin-top: 15px; }
+        .hint { color: #495057; background: #f1f3ff; padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; border-left: 4px solid #6c63ff; }
+    </style>
+</head>
+<body>
+
+    <!-- 📌 NAVIGATION DE RETOUR -->
+    <div>
+        <a href="{% url 'liste_etudiants' %}" class="btn-nav" style="background: #0d6efd;">🏠 Accueil Élèves</a>
+        <a href="{% url 'tableau_de_bord_admin' %}" class="btn-nav" style="background: #343a40;">📊 Tableau de Bord Admin</a>
+    </div>
+
+    <div class="invoice-box">
+        <h2>Facture Scolaire #{{ facture.id }}</h2>
+            <p class="hint">Si Lightning n'est pas installé, cette facture peut être un code de démonstration. Copiez la chaîne ci-dessous dans votre wallet ou Polar.</p>
+        <p><strong>Montant :</strong> {{ facture.montant_sats }} Satoshis</p>
+        
+        <h3 style="margin-top: 25px;">Statut : 
+            {% if facture.statut == 'PAYE' %}
+                <span style="color: #198754;">🟢 PAYÉE SUR POLAR</span>
+            {% else %}
+                <span style="color: #fd7e14;">⏳ EN ATTENTE DE PAIEMENT</span>
+            {% endif %}
+        </h3>
+
+        <div style="margin-top:20px; color:#666;">
+            <p>Copiez ce code pour payer dans Polar :</p>
+            <div class="invoice-string">{{ facture.lightning_invoice }}</div>
+        </div>
+    </div>
+
+    <script>
+        // Script de vérification en arrière-plan (recharge si payé)
+        setInterval(function() {
+            fetch("{% url 'verifier_statut' facture.id %}")
+                .then(response => response.json())
+                .then(data => {
+                    if (data.statut === 'PAYE') {
+                        location.reload();
+                    }
+                });
+        }, 3000);
+    </script>
+
+</body>
+</html>

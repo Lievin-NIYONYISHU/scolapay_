@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>ScolaPay - Nouvelle Facture</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 40px; background: #eef2f7; }
+        .card { background: white; padding: 30px; border-radius: 12px; max-width: 520px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); margin-top: 20px; }
+        .btn-back { background: #6c757d; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; display: inline-block; margin-bottom: 20px; font-size: 14px; }
+        input, button { width: 100%; padding: 12px; margin-top: 10px; border-radius: 6px; border: 1px solid #ccc; box-sizing: border-box; }
+        input:focus { outline: none; border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13,110,253,0.12); }
+        button { background: #0d6efd; color: white; font-weight: bold; border: none; cursor: pointer; transition: background .2s ease; }
+        button:hover { background: #0b5ed7; }
+        .info-text { margin: 20px 0 0; padding: 14px 16px; background: #e7f1ff; border-left: 4px solid #0d6efd; color: #1f3a93; border-radius: 6px; }
+    </style>
+</head>
+<body>
+
+    <!-- 📌 BOUTONS DE RETOUR -->
+    <a href="{% url 'liste_etudiants' %}" class="btn-back">🏠 Retour à l'Accueil</a>
+    <a href="{% url 'tableau_de_bord_admin' %}" class="btn-back" style="background:#495057;">📊 Tableau Admin</a>
+
+    <div class="card">
+        <h2>Émettre des frais pour {{ etudiant.nom }}</h2>
+        <p class="info-text">Si Lightning n'est pas installé, cette facture sera créée en mode secours (fallback) pour tester l'interface.</p>
+        <form method="POST">
+            {% csrf_token %}
+            <label>Description :</label>
+            <input type="text" name="description" placeholder="Ex: Frais d'examen" required>
+            
+            <label style="display:block; margin-top:15px;">Montant (en Satoshis) :</label>
+            <input type="number" name="montant_sats" placeholder="Ex: 1500" required>
+            
+            <button type="submit">Générer la facture</button>
+        </form>
+    </div>
+
+</body>
+</html>
